@@ -51,6 +51,9 @@
   .done { font-size: 14px; color: #6b5b55; background: #F6F1EC; border-radius: 12px; padding: 12px 14px; margin-top: 12px; line-height: 1.6; }
   .go { display: block; text-align: center; margin-top: 16px; color: #782131; text-decoration: none; font-size: 16px; font-weight: 700; padding: 14px; border-radius: 14px; border: 1.5px solid #782131; background: #fff; }
   .hide { display: none !important; }
+  .bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 4px 10px; background: #782131; color: #fff; }
+  .bar button { font: inherit; font-size: 16px; font-weight: 700; min-height: 44px; padding: 0 12px 0 4px; border: 0; background: none; color: #fff; }
+  .bar span { flex: 1; text-align: right; font-size: 15px; padding-right: 6px; }
 </style>
 </head>
 <body>
@@ -112,6 +115,44 @@
     }
     tryLock(1);
   }
+  /* 從主畫面圖示打開時，其他系統直接在這裡面全螢幕打開，不跳出去，所以不會出現網址列 */
+  var SYS = {
+    hr: ['人資管理', '/shizhi-hr/'], buy: ['採購訂貨通', '/shizhi-order/'], ops: ['營運管理', '/shizhi-ops/'], aud: ['巡店通', '/shizhi-audit/'],
+    vip: ['品牌會員', 'https://script.google.com/macros/s/AKfycbzepouHnmgFblfYwtW1XLyIS7kxTbPOA6jmZhjJkAYnKSp_Y_KHu1jw3f6X8Eow2ovL/exec'],
+    res: ['門市訂位', 'https://script.google.com/macros/s/AKfycbxTMkE4pbO3s-OO8pptNP6pwP2u4QYMw8Vqz5bUjx8gqQQke8KL3Rj1IC39cR0Jwx4I/exec']
+  };
+  var slot = null, bar = null;
+  function showHub(on) {
+    document.querySelector('iframe').style.display = on ? '' : 'none';
+    if (slot) slot.style.display = on ? 'none' : '';
+    if (bar) bar.style.display = on ? 'none' : '';
+  }
+  function openSys(k) {
+    if (!bar) {
+      bar = document.createElement('div'); bar.className = 'bar';
+      bar.innerHTML = '<button type="button">‹ 回中控台</button><span></span>';
+      bar.firstChild.onclick = function () { showHub(true); };
+      document.body.insertBefore(bar, document.querySelector('iframe'));
+    }
+    bar.lastChild.textContent = SYS[k][0];
+    if (!slot || slot.dataset.k !== k) {
+      if (slot) slot.remove();
+      var f = slot = document.createElement('iframe'); f.dataset.k = k; f.title = '石之味 ' + SYS[k][0];
+      f.setAttribute('allow', 'camera; geolocation; clipboard-write; clipboard-read'); document.body.appendChild(f);
+      var u = SYS[k][1];
+      if (u.charAt(0) !== '/') f.src = u;
+      else fetch(u, { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (t) { /* 那套系統的入口頁換網址時，這裡會自動跟著換 */
+        var m = t.match(/APP_URL\s*=\s*'(https:\/\/script\.google\.com\/macros\/s\/[^']+)'/); f.src = m ? m[1] : u;
+      }).catch(function () { f.src = u; });
+    }
+    showHub(false);
+  }
+  window.addEventListener('message', function (e) {
+    var d = e.data, hub = document.querySelector('iframe');
+    if (!fromHome || !hub || !d || !/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin)) return;
+    if (d.hub === 'hello') e.source.postMessage({ hub: 'ready' }, e.origin);
+    if (d.hub === 'open' && Object.prototype.hasOwnProperty.call(SYS, d.s)) openSys(d.s);
+  });
   if (location.search.indexOf('stay') < 0) {
     if (fromHome && !isPhone) openOnce();
     else if (fromHome || !isPhone) openApp();
