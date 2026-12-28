@@ -96,7 +96,10 @@
   /* 從手機桌面圖示打開：直接把系統包在這一頁裡全螢幕打開（沒有瀏覽器的網址列和工具列） */
   function openApp() { document.getElementById('page').style.display = 'none'; document.body.className = 'app'; var f = document.createElement('iframe'); f.src = APP_URL; f.title = '石之味 總部中控台'; f.setAttribute('allow', 'clipboard-write'); document.body.appendChild(f); }
   var fromHome = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
-  if (fromHome && location.search.indexOf('stay') < 0) openApp();
+  /* 電腦（Mac、Windows）打開：直接進登入畫面，不顯示手機教學。iPad 會自稱 Mac，用觸控點數分辨 */
+  var ua = navigator.userAgent || '';
+  var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+  if ((fromHome || !isPhone) && location.search.indexOf('stay') < 0) openApp();
   document.getElementById('go').onclick = function (e) { e.preventDefault(); openApp(); };
 
   /* 教學：依手機自動切到 iPhone 或 Android */
