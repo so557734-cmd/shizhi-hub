@@ -117,7 +117,7 @@
   }
   /* 從主畫面圖示打開時，其他系統直接在這裡面全螢幕打開，不跳出去，所以不會出現網址列 */
   var SYS = {
-    hr: ['人資管理', '/shizhi-hr/'], buy: ['採購訂貨通', '/shizhi-order/'], ops: ['營運管理', '/shizhi-ops/'], aud: ['巡店通', '/shizhi-audit/'],
+    hr: ['人資管理', '/shizhi-hr/'], buy: ['採購訂貨通', '/shizhi-order/', 'view=admin'], ops: ['營運管理', '/shizhi-ops/'], aud: ['巡店通', '/shizhi-audit/'],
     vip: ['品牌會員', 'https://script.google.com/macros/s/AKfycbzepouHnmgFblfYwtW1XLyIS7kxTbPOA6jmZhjJkAYnKSp_Y_KHu1jw3f6X8Eow2ovL/exec'],
     res: ['門市訂位', 'https://script.google.com/macros/s/AKfycbxTMkE4pbO3s-OO8pptNP6pwP2u4QYMw8Vqz5bUjx8gqQQke8KL3Rj1IC39cR0Jwx4I/exec']
   };
@@ -142,7 +142,7 @@
       var u = SYS[k][1];
       if (u.charAt(0) !== '/') f.src = u;
       else fetch(u, { cache: 'no-cache' }).then(function (r) { return r.text(); }).then(function (t) { /* 那套系統的入口頁換網址時，這裡會自動跟著換 */
-        var m = t.match(/APP_URL\s*=\s*'(https:\/\/script\.google\.com\/macros\/s\/[^']+)'/); f.src = m ? m[1] : u;
+        var m = t.match(/APP_URL\s*=\s*'(https:\/\/script\.google\.com\/macros\/s\/[^']+)'/); f.src = m ? m[1] + (SYS[k][2] ? (m[1].indexOf('?') < 0 ? '?' : '&') + SYS[k][2] : '') : u;
       }).catch(function () { f.src = u; });
     }
     showHub(false);
