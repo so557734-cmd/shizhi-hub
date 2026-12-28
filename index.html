@@ -99,7 +99,23 @@
   /* 電腦（Mac、Windows）打開：直接進登入畫面，不顯示手機教學。iPad 會自稱 Mac，用觸控點數分辨 */
   var ua = navigator.userAgent || '';
   var isPhone = /Android|iPhone|iPad|iPod|Mobile/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
-  if ((fromHome || !isPhone) && location.search.indexOf('stay') < 0) openApp();
+  /* 電腦上的圖示不小心連點：只留先開的那個視窗，後開的自動關掉；關不掉就照常打開，不會卡住 */
+  function openOnce() {
+    if (!navigator.locks) { openApp(); return; }
+    function tryLock(left) {
+      navigator.locks.request('shizhi-hub-window', { ifAvailable: true }, function (lock) {
+        if (lock) { openApp(); return new Promise(function () {}); }
+        if (left > 0) { setTimeout(function () { tryLock(left - 1); }, 400); return; }
+        window.close();
+        setTimeout(openApp, 1000);
+      }).catch(openApp);
+    }
+    tryLock(1);
+  }
+  if (location.search.indexOf('stay') < 0) {
+    if (fromHome && !isPhone) openOnce();
+    else if (fromHome || !isPhone) openApp();
+  }
   document.getElementById('go').onclick = function (e) { e.preventDefault(); openApp(); };
 
   /* 教學：依手機自動切到 iPhone 或 Android */
