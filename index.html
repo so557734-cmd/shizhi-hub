@@ -26,32 +26,32 @@
 <style>
   * { box-sizing: border-box; }
   html, body { margin: 0; height: 100%; }
-  body { background: #FBF7F2; color: #2B1A17; font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+  body { background: #f8f6f4; color: #2a2322; font-family: -apple-system, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
   body.app { background: #ffffff; padding-top: env(safe-area-inset-top); padding-bottom: env(safe-area-inset-bottom); display: flex; flex-direction: column; }
   body.app iframe { flex: 1; width: 100%; border: 0; display: block; }
   .page { min-height: 100%; display: flex; justify-content: center; padding: 22px 18px 32px; }
   .wrap { width: 100%; max-width: 440px; }
   .head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-  .logo { width: 72px; height: 72px; border-radius: 18px; box-shadow: 0 6px 16px rgba(120, 33, 49, .18); flex: none; }
+  .logo { width: 72px; height: 72px; border-radius: 10px; flex: none; }
   h1 { font-size: 22px; margin: 0 0 2px; letter-spacing: 1px; }
   .sub { color: #6b5b55; margin: 0; font-size: 14px; }
-  .card { background: #fff; border: 1px solid #eadfd6; border-radius: 18px; padding: 18px; box-shadow: 0 4px 14px rgba(43, 26, 23, .05); }
-  .card h2 { font-size: 20px; margin: 0 0 4px; color: #782131; }
+  .card { background: #fff; border: 1px solid #ebe6e1; border-radius: 8px; padding: 18px; }
+  .card h2 { font-size: 20px; margin: 0 0 4px; }
   .card .lead { margin: 0 0 14px; color: #6b5b55; font-size: 14.5px; }
-  .step { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px dashed #eadfd6; }
+  .step { display: flex; gap: 12px; align-items: flex-start; padding: 12px 0; border-top: 1px solid #ebe6e1; }
   .step:first-of-type { border-top: 0; }
-  .num { flex: none; width: 34px; height: 34px; border-radius: 50%; background: #782131; color: #fff; font-weight: 800; font-size: 17px; display: flex; align-items: center; justify-content: center; }
+  .num { flex: none; width: 30px; height: 30px; border-radius: 6px; background: #631427; color: #fff; font-weight: 700; font-size: 16px; display: flex; align-items: center; justify-content: center; }
   .txt { font-size: 17px; line-height: 1.5; padding-top: 4px; }
-  .txt b { color: #782131; }
-  .ic { display: inline-flex; vertical-align: middle; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 8px; background: #F1ECE7; margin: 0 2px; }
+  .txt b { color: #631427; }
+  .ic { display: inline-flex; vertical-align: middle; align-items: center; justify-content: center; width: 30px; height: 30px; border-radius: 6px; background: #f6f2ef; margin: 0 2px; }
   .tabs { display: flex; gap: 8px; margin: 0 0 12px; }
-  .tabs button { flex: 1; font: inherit; font-size: 15px; font-weight: 700; padding: 9px; border-radius: 999px; border: 1.5px solid #eadfd6; background: #fff; color: #6b5b55; }
-  .tabs button.on { background: #782131; border-color: #782131; color: #fff; }
-  .install { display: none; width: 100%; font: inherit; font-size: 18px; font-weight: 800; padding: 15px; border: 0; border-radius: 14px; background: #782131; color: #fff; margin-bottom: 8px; }
-  .done { font-size: 14px; color: #6b5b55; background: #F6F1EC; border-radius: 12px; padding: 12px 14px; margin-top: 12px; line-height: 1.6; }
-  .go { display: block; text-align: center; margin-top: 16px; color: #782131; text-decoration: none; font-size: 16px; font-weight: 700; padding: 14px; border-radius: 14px; border: 1.5px solid #782131; background: #fff; }
+  .tabs button { flex: 1; font: inherit; font-size: 15px; font-weight: 700; padding: 9px; border-radius: 6px; border: 1px solid #cbc3bc; background: #fff; color: #6e6662; }
+  .tabs button.on { background: #631427; border-color: #631427; color: #fff; }
+  .install { display: none; width: 100%; font: inherit; font-size: 18px; font-weight: 700; padding: 15px; border: 0; border-radius: 6px; background: #631427; color: #fff; margin-bottom: 8px; }
+  .done { font-size: 14px; color: #6b5b55; background: #f6f2ef; border-radius: 6px; padding: 12px 14px; margin-top: 12px; line-height: 1.6; }
+  .go { display: block; text-align: center; margin-top: 16px; color: #631427; text-decoration: none; font-size: 16px; font-weight: 700; padding: 14px; border-radius: 6px; border: 1px solid #631427; background: #fff; }
   .hide { display: none !important; }
-  .bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 4px 10px; background: #782131; color: #fff; }
+  .bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 4px 10px; background: #631427; color: #fff; }
   .bar button { font: inherit; font-size: 16px; font-weight: 700; min-height: 44px; padding: 0 12px 0 4px; border: 0; background: none; color: #fff; }
   .bar span { flex: 1; text-align: right; font-size: 15px; padding-right: 6px; }
 </style>
