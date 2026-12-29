@@ -53,6 +53,7 @@
   .hide { display: none !important; }
   .bar { flex: none; display: flex; align-items: center; gap: 10px; padding: 4px 10px; background: #631427; color: #fff; }
   .bar button { font: inherit; font-size: 16px; font-weight: 700; min-height: 44px; padding: 0 12px 0 4px; border: 0; background: none; color: #fff; }
+  .bar button.re { font-size: 15px; padding: 0 10px; border: 1px solid rgba(255,255,255,.45); border-radius: 6px; min-height: 36px; margin: 4px 0; }
   .bar span { flex: 1; text-align: right; font-size: 15px; padding-right: 6px; }
 </style>
 </head>
@@ -130,11 +131,13 @@
   function openSys(k) {
     if (!bar) {
       bar = document.createElement('div'); bar.className = 'bar';
-      bar.innerHTML = '<button type="button">‹ 回中控台</button><span></span>';
+      bar.innerHTML = '<button type="button">‹ 回中控台</button><span></span>' + (isPhone ? '' : '<button type="button" class="re">重新整理</button>');
       bar.firstChild.onclick = function () { showHub(true); };
+      /* 電腦版：只重開正在看的這套系統，換成最新版 */
+      if (!isPhone) bar.lastChild.onclick = function () { var k = slot.dataset.k; if (!window.confirm('要重新整理「' + SYS[k][0] + '」嗎？還沒存的內容會不見。')) return; slot.remove(); slot = null; openSys(k); };
       document.body.insertBefore(bar, document.querySelector('iframe'));
     }
-    bar.lastChild.textContent = SYS[k][0];
+    bar.querySelector('span').textContent = SYS[k][0];
     if (!slot || slot.dataset.k !== k) {
       if (slot) slot.remove();
       var f = slot = document.createElement('iframe'); f.dataset.k = k; f.title = '石之味 ' + SYS[k][0];
@@ -157,10 +160,12 @@
   }, { passive: true });
   window.addEventListener('message', function (e) {
     var d = e.data, hub = document.querySelector('iframe');
-    if (!fromHome || !hub || !d || !/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin)) return;
+    if (!hub || !d || !/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin)) return;
+    if (d.hub === 'hello' && !fromHome) e.source.postMessage({ hub: 'can' }, e.origin); /* 一般瀏覽器打開：可以換新版，其他系統照樣開新分頁 */
+    if (d.hub === 'reload') hub.src = APP_URL; /* 往下拉或按重新整理時發現有新版：只重開中控台這一塊 */
+    if (!fromHome) return;
     if (d.hub === 'hello') hubWin = { w: e.source, o: e.origin };
     if (d.hub === 'hello') e.source.postMessage({ hub: 'ready', r: 1 }, e.origin);
-    if (d.hub === 'reload') hub.src = APP_URL; /* 往下拉時發現有新版：只重開中控台這一塊 */
     if (d.hub === 'open' && Object.prototype.hasOwnProperty.call(SYS, d.s)) openSys(d.s);
   });
   if (location.search.indexOf('stay') < 0) {
