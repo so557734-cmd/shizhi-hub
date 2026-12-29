@@ -150,7 +150,8 @@
   window.addEventListener('message', function (e) {
     var d = e.data, hub = document.querySelector('iframe');
     if (!fromHome || !hub || !d || !/^https:\/\/[\w-]+\.googleusercontent\.com$/.test(e.origin)) return;
-    if (d.hub === 'hello') e.source.postMessage({ hub: 'ready' }, e.origin);
+    if (d.hub === 'hello') e.source.postMessage({ hub: 'ready', r: 1 }, e.origin);
+    if (d.hub === 'reload') hub.src = APP_URL; /* 往下拉時發現有新版：只重開中控台這一塊 */
     if (d.hub === 'open' && Object.prototype.hasOwnProperty.call(SYS, d.s)) openSys(d.s);
   });
   if (location.search.indexOf('stay') < 0) {
